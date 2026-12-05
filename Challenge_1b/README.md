@@ -33,7 +33,7 @@ The solution processes documents through a multi-stage pipeline designed for acc
 
 ## Offline Model Caching
 
-[cite_start]To comply with the "no internet access" constraint[cite: 41], all required models are cached during the Docker build process when a network connection is available.
+To comply with the "no internet access" constraint, all required models are cached during the Docker build process when a network connection is available.
 
 * A `preload_models.py` script is executed during the build.
 * This script uses the `sentence-transformers` library to download the `all-MiniLM-L6-v2` model and saves it to a dedicated `/model_files` directory inside the image.
@@ -70,7 +70,7 @@ docker run --rm \
     --job "<The job your test persona needs to do>"
 ```
 
-[cite_start]**Example (for Academic Research test case)[cite: 37]:**
+**Example (for Academic Research test case):**
 ```bash
 docker run --rm -v $(pwd)/input:/app/input -v $(pwd)/output:/app/output --network none solution-1b python main_1b.py --input_dir "/app/input/research_papers" --output_path "/app/output/literature_review.json" --persona "PhD Researcher in Computational Biology" --job "Prepare a comprehensive literature review focusing on methodologies, datasets, and performance benchmarks"
 ```
@@ -82,6 +82,6 @@ The final analysis will be saved to `output/literature_review.json`.
 
 This solution is designed to meet all specified constraints for Round 1B:
 
-* [cite_start]**Runtime Environment**: Runs on CPU only and with no internet access during execution. [cite: 41]
-* [cite_start]**Model Size**: The `all-MiniLM-L6-v2` model and its dependencies are well under the 1GB size limit. [cite: 40]
-* [cite_start]**Processing Time**: The pipeline is optimized to complete its analysis of a 3-5 document collection within the 60-second time limit. [cite: 40]
+* **Runtime Environment**: Runs on CPU only and with no internet access during execution.
+* **Model Size**: The `all-MiniLM-L6-v2` model and its dependencies are well under the 1GB size limit.
+* **Processing Time**: The pipeline is optimized to complete its analysis of a 3-5 document collection within the 60-second time limit.
